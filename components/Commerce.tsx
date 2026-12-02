@@ -22,7 +22,7 @@ function OrderItem({ l }: { l: CartLine }) {
   const p = byId(l.id)!;
   return (
     <div className="oitem">
-      <div className="th"><div><Media src={p.imgs[0]} alt={p.n} /></div><em>{l.q}</em></div>
+      <div className="th"><div><Media src={p.imgs[0]} alt={p.n} sizes="96px" /></div><em>{l.q}</em></div>
       <div><b>{p.n}</b><small>{sizeLabel(p, l.size)}</small></div>
       <span className="price">{fcfa(priceOf(p, l.size) * l.q)}</span>
     </div>

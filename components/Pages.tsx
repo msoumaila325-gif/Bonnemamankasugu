@@ -25,7 +25,7 @@ export function AboutPage() {
   return (
     <>
       <section className="ab-hero">
-        <Media src="photo:efd033" alt="Encensoir doré suspendu" eager />
+        <Media src="photo:efd033" alt="Encensoir doré suspendu" eager sizes="100vw" />
         <div className="w">
           <Crumbs label="Notre histoire" light />
           <span className="eyebrow h-in">Notre maison</span>
@@ -35,7 +35,7 @@ export function AboutPage() {
       <section className="sec"><div className="w"><p className="quote rv">« Chez nous, on reconnaît une maison à son <em>parfum</em> avant même d&apos;en franchir la porte. »</p></div></section>
       {CHAPTERS.map(([num, t, d, img, alt], i) => (
         <section key={num} style={{ paddingBottom: "clamp(64px,9vw,128px)" }}><div className={`w split ${i % 2 ? "rev" : ""}`}>
-          <div className="pic rv"><Media src={img} alt={alt} /></div>
+          <div className="pic rv"><Media src={img} alt={alt} sizes="(max-width: 860px) 100vw, 50vw" /></div>
           <div className="rv d1"><span className="num">{num}</span><h2 className="h2">{t}</h2><p className="lead">{d}</p></div>
         </div></section>
       ))}

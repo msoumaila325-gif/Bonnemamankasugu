@@ -142,7 +142,7 @@ export function CartLineRow({ l, i, page }: { l: CartLine; i: number; page?: boo
   const close = () => setPanel(null);
   return (
     <div className="line" style={{ animationDelay: `${i * 60}ms`, ...(leaving ? { transition: "opacity .3s, transform .3s", opacity: 0, transform: "translateX(20px)" } : {}) }}>
-      <Link className="th" href={`/produit/${p.id}`} onClick={close}><Media src={p.imgs[0]} alt={p.n} /></Link>
+      <Link className="th" href={`/produit/${p.id}`} onClick={close}><Media src={p.imgs[0]} alt={p.n} sizes="96px" /></Link>
       <div>
         <Link className="nm" href={`/produit/${p.id}`} onClick={close}>{p.n}</Link>
         <div className="mt">{p.b} · {sizeLabel(p, l.size)}{page ? "" : " · " + fcfa(pr)}</div>

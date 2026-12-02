@@ -24,7 +24,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <section className="chero">
-        <div className="bg"><Media src={c.img} alt={c.t} eager /></div>
+        <div className="bg"><Media src={c.img} alt={c.t} eager sizes="100vw" /></div>
         <div className="w">
           <nav className="crumbs" aria-label="Fil d'Ariane"><Link href="/">Accueil</Link><span>/</span><Link href="/boutique">Boutique</Link><span>/</span><span>{c.t}</span></nav>
           <h1 className="h1 h-in">{c.t}</h1><p className="lead h-in d1">{c.s}</p>

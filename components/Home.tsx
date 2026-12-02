@@ -72,8 +72,8 @@ export default function Home() {
     <div ref={root}>
       <section className="hx" data-scrub="hero" aria-label="Bienvenue">
         <div className="stk">
-          <div className="hx-amb"><Media src="photo:ce73a8" eager /></div>
-          <div className="hx-arch"><Media src="photo:ce73a8" alt="Encensoir doré et fumée d'encens" eager /><span className="shade" /></div>
+          <div className="hx-amb"><Media src="photo:ce73a8" sizes="200px" /></div>
+          <div className="hx-arch"><Media src="photo:ce73a8" alt="Encensoir doré et fumée d'encens" eager sizes="(max-width: 860px) 100vw, 75vh" /><span className="shade" /></div>
           <canvas className="smoke" aria-hidden="true" />
           <div className="hx-badge" aria-hidden="true"><Ring text="Le parfum de la maison · depuis grand-mère · " id="rg1" /><span>B</span></div>
           <h1 className="hx-t"><span className="l1"><Split text="Le parfum" /></span><span className="l2"><Split text="de la maison" /></span></h1>
@@ -88,7 +88,7 @@ export default function Home() {
             <div className="meta"><span><Icon name="truck" />Livraison à Bamako</span><span><Icon name="wallet" />Orange & Moov Money</span><span><Icon name="chat" />Conseil WhatsApp</span></div>
           </div>
           <Link className="hcard hx-card" href={`/produit/${hero.id}`}>
-            <div className="th"><Media src={hero.imgs[0]} alt={hero.n} /></div>
+            <div className="th"><Media src={hero.imgs[0]} alt={hero.n} sizes="96px" /></div>
             <div><small>La signature</small><b>{hero.n}</b><span>{fcfa(hero.p)}</span></div>
           </Link>
           <div className="hx-cue" aria-hidden="true"><span>Faites défiler</span><i /></div>
@@ -105,7 +105,7 @@ export default function Home() {
         <div className="medals">
           {MEDALS.map(([s, n, img], i) => (
             <Link key={s} className={`medal rv d${(i % 4) + 1}`} href={`/categorie/${s}`}>
-              <span className="o"><span className="dash" /><span className="in"><Media src={img} alt={n} /></span></span>
+              <span className="o"><span className="dash" /><span className="in"><Media src={img} alt={n} sizes="150px" /></span></span>
               <b>{n}</b><small>{PRODUCTS.filter(CATEGORY_PAGES[s].f).length} produits</small>
             </Link>
           ))}
@@ -114,7 +114,7 @@ export default function Home() {
 
       <section className="mf" data-scrub="manifesto" aria-label="Notre héritage">
         <div className="stk"><div className="w">
-          <div className="mf-pic"><div className="disc"><Media src="photo:bedb51" alt="Thiouraye" /></div><Ring text="Préparé avec soin · savoir-faire transmis · " id="rg2" /></div>
+          <div className="mf-pic"><div className="disc"><Media src="photo:bedb51" alt="Thiouraye" sizes="260px" /></div><Ring text="Préparé avec soin · savoir-faire transmis · " id="rg2" /></div>
           <span className="eyebrow">Notre héritage</span>
           <p className="mf-tx">
             {MANIFESTO.split(" ").map((w, i) => (
@@ -136,7 +136,7 @@ export default function Home() {
             </div>
             {RITUALS.map(([t, s, d, img, cat], i) => (
               <article key={t} className="hz-p">
-                <Link className="im" href={`/categorie/${cat}`} aria-label={`${t} : ${s}`}><span className="par"><Media src={img} alt={s} /></span></Link>
+                <Link className="im" href={`/categorie/${cat}`} aria-label={`${t} : ${s}`}><span className="par"><Media src={img} alt={s} sizes="(max-width: 860px) 80vw, 45vh" /></span></Link>
                 <div className="tx"><span className="num">0{i + 1}</span><h3>{t}</h3><small>{s}</small><p>{d}</p><Link className="link" href={`/categorie/${cat}`}>Explorer <Icon name="arrow" /></Link></div>
               </article>
             ))}
@@ -151,8 +151,8 @@ export default function Home() {
       <section className="ox" data-scrub="oud" data-enter="" aria-label="Collection Oud">
         <div className="stk"><span className="glow" /><div className="w">
           <div className="ox-vis">
-            <div className="arch"><Media src="photo:66f602" alt="Bois d'oud et flacons anciens" /></div>
-            <div className="disc"><Media src="photo:3eec0b" alt="Oudh muattar" /></div>
+            <div className="arch"><Media src="photo:66f602" alt="Bois d'oud et flacons anciens" sizes="(max-width: 860px) 78vw, 440px" /></div>
+            <div className="disc"><Media src="photo:3eec0b" alt="Oudh muattar" sizes="190px" /></div>
             <div className="seal" aria-hidden="true"><Ring text="Édition Oud · en quantité limitée · " id="rg3" /><b>Oud</b></div>
           </div>
           <div className="ox-tx">
@@ -207,7 +207,7 @@ export default function Home() {
       </div></section>
 
       <section className="ban">
-        <div className="im l"><span className="par" data-speed="-0.1"><Media src="photo:efd033" alt="Encensoir doré suspendu" /></span></div>
+        <div className="im l"><span className="par" data-speed="-0.1"><Media src="photo:efd033" alt="Encensoir doré suspendu" sizes="(max-width: 860px) 50vw, 33vw" /></span></div>
         <div className="tx rv">
           <span className="eyebrow">Notre histoire</span>
           <h2 className="h2">Un héritage, <em>de grand-mère en petite-fille.</em></h2>
@@ -217,7 +217,7 @@ export default function Home() {
             <a className="btn ghost-l" href={wa("Bonjour Bonnemamankasugu, j'aimerais avoir des conseils.")} target="_blank" rel="noopener"><Icon name="chat" />Nous écrire</a>
           </div>
         </div>
-        <div className="im r"><span className="par" data-speed="0.1"><Media src="photo:af61e1" alt="Huiles parfumées et pots de thiouraye" /></span></div>
+        <div className="im r"><span className="par" data-speed="0.1"><Media src="photo:af61e1" alt="Huiles parfumées et pots de thiouraye" sizes="(max-width: 860px) 50vw, 33vw" /></span></div>
       </section>
 
       <section className="sec"><div className="w">

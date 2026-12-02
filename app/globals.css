@@ -746,8 +746,9 @@ html.intro .hx-t .ch,.intro-wait .hx-t .ch{animation-play-state:paused}
 .mf .stk{display:flex;align-items:center}
 .mf .w{position:relative;width:100%}
 .mf-tx{font-family:var(--serif);font-size:clamp(30px,4.4vw,66px);line-height:1.12;max-width:20ch;margin-top:22px;letter-spacing:-.01em}
-.mf-tx .wd{opacity:.14;transition:opacity .15s linear}
-.mf-tx em.wd{color:var(--br)}
+/* chaque mot s'allume via --v (0 → 1) : une couleur, pas d'opacité → beaucoup moins coûteux à redessiner */
+.mf-tx .wd{--v:0;color:rgb(28 23 20 / calc(.14 + .86 * var(--v)))}
+.mf-tx em.wd{color:rgb(142 95 73 / calc(.14 + .86 * var(--v)))}
 .mf-link{margin-top:34px}
 .mf-pic{position:absolute;right:clamp(18px,4vw,48px);top:50%;width:clamp(150px,24vw,330px);aspect-ratio:1;translate:0 -50%}
 .mf-pic .disc{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(90,50,30,.6)}
@@ -860,7 +861,7 @@ html.has-cur input,html.has-cur textarea,html.has-cur select{cursor:auto}
   [data-scrub] .stk{position:relative;height:auto;min-height:100vh}
   .hx-arch{clip-path:none!important;width:100%!important;transform:none!important}
   .hx-t{display:none}.hx-c{opacity:1!important;transform:none!important;pointer-events:auto}.hx-arch .shade{opacity:.8!important}.hx-badge{display:none}
-  .mf-tx .wd{opacity:1!important}
+  .mf-tx .wd{--v:1!important}
   .hz-track{flex-wrap:wrap;transform:none!important;padding-block:80px}.hz .stk{overflow:visible}.hz-bar{display:none}
   .ox-vis .arch{clip-path:none!important}.ox-tx,.ox-vis .disc{opacity:1!important}.opyr>div{opacity:1}
   .hx-t .ch,.in-logo span{opacity:1;transform:none}
@@ -874,3 +875,24 @@ html.has-cur input,html.has-cur textarea,html.has-cur select{cursor:auto}
 .page-in{animation:pagein .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.page-in{animation:none}}
+
+/* =====================================================================
+   FLUIDITÉ MOBILE
+   ===================================================================== */
+.mf-pic svg,.mf-pic .disc,.seal,.hx-badge,.hx-c,.hx-card,.ox-tx,.ox-vis .disc{will-change:transform}
+[data-scrub] .stk{contain:layout paint}
+@media(max-width:860px),(pointer:coarse){
+  /* effets coûteux remplacés par des équivalents légers */
+  .hx-amb{display:none}
+  .hx{background:radial-gradient(ellipse at 50% 65%,#3a2a20 0%,var(--ch) 70%)}
+  .hx-t span.l1,.hx-t span.l2{text-shadow:none}
+  .hdr,body.on-hero.scrolled .hdr{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.on-hero.scrolled .hdr{background:rgba(251,247,243,.97)}
+  body.on-hero.scrolled.in-dark .hdr{background:rgba(20,17,16,.9)}
+  .hcard,.qadd,.fav,.tag,.seal b{backdrop-filter:none;-webkit-backdrop-filter:none}
+  /* sections épinglées plus courtes : moins de distance à parcourir avec le doigt */
+  .hx{height:230vh}
+  .mf{height:170vh}
+  .ox-vis .disc{box-shadow:none}
+  .medal .in{box-shadow:inset 0 0 0 1px var(--li)}
+}

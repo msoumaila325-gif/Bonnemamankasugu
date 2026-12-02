@@ -67,13 +67,13 @@ export default function ProductView({ p }: { p: Product }) {
       <section><div className="w pp">
         <div className="gal">
           <div className="thumbs" style={p.imgs.length < 2 ? { display: "none" } : undefined}>
-            {p.imgs.map((im, i) => <button key={i} className={i === img ? "on" : ""} aria-label={`Image ${i + 1}`} onClick={() => setImg(i)}><Media src={im} alt={p.n} /></button>)}
+            {p.imgs.map((im, i) => <button key={i} className={i === img ? "on" : ""} aria-label={`Image ${i + 1}`} onClick={() => setImg(i)}><Media src={im} alt={p.n} sizes="96px" /></button>)}
           </div>
           <div className={`main-im ${zoom ? "zoom" : ""}`} id="mainIm" data-media ref={mainRef} onClick={() => setZoom(!zoom)} onMouseMove={move} onMouseLeave={() => setZoom(false)}>
             {p.badge && <span className={`tag ${p.badge}`}>{p.badge}</span>}
             {p.imgs.map((im, i) => (
               <div key={i} className={`slide ${i === img ? "on" : ""}`}>
-                <ZoomOrigin origin={origin}><Media src={im} alt={p.n} eager={i === 0} /></ZoomOrigin>
+                <ZoomOrigin origin={origin}><Media src={im} alt={p.n} eager={i === 0} sizes="(max-width: 900px) 100vw, 55vw" /></ZoomOrigin>
               </div>
             ))}
           </div>

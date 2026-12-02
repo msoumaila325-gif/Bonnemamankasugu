@@ -1,3 +1,4 @@
+import { getImageProps } from "next/image";
 import { useId } from "react";
 import { byId } from "@/lib/data";
 import type { BottleSpec, ImageSrc } from "@/lib/types";
@@ -51,13 +52,32 @@ function Batonnets({ className }: { className?: string }) {
   );
 }
 
-/** Image produit : photo, dessin ou flacon généré */
-export function Media({ src, alt = "", className, eager = false }: { src: ImageSrc; alt?: string; className?: string; eager?: boolean }) {
+/* Dimensions des photos de public/img (largeur, hauteur). Une photo ajoutée sans entrée ici
+   s'affiche quand même, mais sans les versions allégées pour mobile. */
+const DIMS: Record<string, [number, number]> = {
+  "043edb": [544, 768], "2be21a": [736, 847], "3eec0b": [720, 900], "54b8f0": [736, 736], "66f602": [808, 900],
+  "90dd30": [564, 736], "9fc2bb": [675, 900], a4a683: [675, 900], aa4f8d: [900, 900], adbb48: [588, 900],
+  af61e1: [675, 900], b2bead: [640, 480], b7c0eb: [507, 900], b81c97: [506, 900], bedb51: [675, 900],
+  cbb5cf: [675, 900], ce73a8: [685, 900], d4a6d0: [720, 900], ee1821: [675, 900], efd033: [720, 900],
+};
+
+/** Image produit : photo, dessin ou flacon généré.
+ *  `sizes` indique la largeur affichée : le navigateur télécharge alors une version adaptée à l'écran (WebP/AVIF). */
+export function Media({ src, alt = "", className, eager = false, sizes = "(max-width: 720px) 50vw, 25vw" }: { src: ImageSrc; alt?: string; className?: string; eager?: boolean; sizes?: string }) {
   if (typeof src === "string" && src.startsWith("svg:")) src = byId(src.slice(4))!.imgs[0];
   if (typeof src === "string" && src.startsWith("draw:")) return <Batonnets className={className} />;
-  if (typeof src === "string" && src.startsWith("photo:"))
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className={className} src={`/img/${src.slice(6)}.jpg`} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />;
+  if (typeof src === "string" && src.startsWith("photo:")) {
+    const name = src.slice(6), d = DIMS[name];
+    if (!d)
+      // eslint-disable-next-line @next/next/no-img-element
+      return <img className={className} src={`/img/${name}.jpg`} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />;
+    const { props } = getImageProps({ src: `/img/${name}.jpg`, alt, width: d[0], height: d[1], sizes, quality: 78, priority: eager });
+    /* le CSS gère la taille : on retire largeur/hauteur/style imposés */
+    const { width: _w, height: _h, style: _s, ...rest } = props;
+    void _w; void _h; void _s;
+    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+    return <img {...rest} className={className} decoding="async" />;
+  }
   if (typeof src === "string") return null;
   return <Bottle o={src} label={alt} className={className} />;
 }
