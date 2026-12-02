@@ -9,7 +9,7 @@
    - chaque image : toutes les LECTURES (positions) d'abord, puis toutes les ÉCRITURES
      → pas de recalcul de mise en page forcé ;
    - une propriété n'est réécrite que si sa valeur change ;
-   - sur téléphone : lissage plus court, fumée allégée, pas de parallaxe interne aux rituels ;
+   - sur téléphone : AUCUN scroll scrub, les sections sont statiques (voir globals.css) ;
    - la barre d'adresse mobile qui apparaît / disparaît ne relance pas les calculs.
    ========================================================= */
 import { clamp } from "./utils";
@@ -30,9 +30,10 @@ const qa = (r: El, s: string) => [...r.querySelectorAll(s)] as El[];
 
 /** n'écrit une propriété de style que si elle a changé */
 const cache = new WeakMap<El, Record<string, string>>();
+const touched = new Set<El>();
 function set(el: El, prop: string, v: string) {
   let c = cache.get(el);
-  if (!c) cache.set(el, (c = {}));
+  if (!c) { cache.set(el, (c = {})); touched.add(el); }
   if (c[prop] === v) return;
   c[prop] = v;
   el.style.setProperty(prop, v);
@@ -45,9 +46,47 @@ const STATE: Record<string, (el: El) => Record<string, El | El[]>> = {
   oud: el => ({ arch: q(el, ".arch"), img: q(el, ".arch img"), disc: q(el, ".disc"), seal: q(el, ".seal"), tx: q(el, ".ox-tx"), line: q(el, ".opyr .line i"), notes: qa(el, ".opyr>div") }),
 };
 
+/** même requête que le bloc « MOBILE : PAS DE SCROLL SCRUB » de globals.css */
+export const MOBILE_QUERY = "(max-width: 860px), (pointer: coarse)";
+
+/** efface tout ce que le moteur a écrit (utile quand on passe d'ordinateur à mobile) */
+function resetStyles(root: El) {
+  touched.forEach(el => { const c = cache.get(el); if (c) Object.keys(c).forEach(k => el.style.removeProperty(k)); cache.delete(el); });
+  touched.clear();
+  root.querySelectorAll<El>("[data-scrub]").forEach(el => el.style.removeProperty("height"));
+  root.querySelectorAll(".hx-c.live, .opyr>div.on").forEach(el => el.classList.remove("live", "on"));
+}
+
+/** Ordinateur : scroll scrub complet. Mobile : page qui défile normalement, sans animation liée au scroll. */
 export function initScrollFX(root: El): () => void {
+  const mql = matchMedia(MOBILE_QUERY);
+  let stop = mql.matches ? initMobile(root) : initDesktop(root);
+  const onChange = () => { stop(); resetStyles(root); stop = mql.matches ? initMobile(root) : initDesktop(root); };
+  mql.addEventListener("change", onChange);
+  return () => { mql.removeEventListener("change", onChange); stop(); resetStyles(root); };
+}
+
+/* mobile : seulement les compteurs (une fois, à l'apparition). Les sections sont statiques en CSS,
+   le bandeau défile en animation CSS : rien n'est calculé pendant le défilement. */
+function initMobile(root: El): () => void {
+  const cio = counters(root, matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return () => cio.disconnect();
+}
+
+function counters(root: El, RM: boolean) {
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const b = e.target as El, to = +b.dataset.count!, suf = b.dataset.suf ?? "", t0 = performance.now(), d = RM ? 1 : 1600;
+    const step = (t: number) => { const k = ease(clamp((t - t0) / d)); b.textContent = Math.round(to * k) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  root.querySelectorAll("[data-count]").forEach(b => cio.observe(b));
+  return cio;
+}
+
+function initDesktop(root: El): () => void {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const MOB = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
   let smoke: Smoke | null = null;
   let vw = innerWidth, vhWin = innerHeight;
   /* mesures mises à jour seulement au redimensionnement */
@@ -100,7 +139,7 @@ export function initScrollFX(root: El): () => void {
       set(st.track, "transform", `translate3d(${r1(x)}px,0,0)`);
       set(st.bar, "transform", `scaleX(${r3(p)})`);
       /* parallaxe interne calculée à partir des positions mesurées : aucune lecture de mise en page */
-      if (!MOB) hzPanels.forEach(o => set(o.el, "transform", `translate3d(${r1((o.center + x - vw / 2) * -0.12)}px,0,0) scale(1.18)`));
+      hzPanels.forEach(o => set(o.el, "transform", `translate3d(${r1((o.center + x - vw / 2) * -0.12)}px,0,0) scale(1.18)`));
     },
     oud(s, p) {
       const st = s.st as Record<string, El>;
@@ -155,19 +194,12 @@ export function initScrollFX(root: El): () => void {
   ro.observe(root);
 
   const cv = root.querySelector(".hx .smoke") as HTMLCanvasElement | null;
-  if (cv && !RM) smoke = makeSmoke(cv, MOB);
+  if (cv && !RM) smoke = makeSmoke(cv, false);
 
   /* compteurs */
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cio.unobserve(e.target);
-    const b = e.target as El, to = +b.dataset.count!, suf = b.dataset.suf ?? "", t0 = performance.now(), d = RM ? 1 : 1600;
-    const step = (t: number) => { const k = ease(clamp((t - t0) / d)); b.textContent = Math.round(to * k) + suf; if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }), { threshold: 0.6 });
-  root.querySelectorAll("[data-count]").forEach(b => cio.observe(b));
+  const cio = counters(root, RM);
 
-  const SMOOTH = MOB ? 0.3 : 0.12; // sur écran tactile, le défilement natif est déjà doux : on suit le doigt de plus près
+  const SMOOTH = 0.12;
   let raf = 0, lastY = scrollY, mqT = 0;
   const tick = () => {
     const y = scrollY, vh = vhWin; // une seule lecture : la position de défilement

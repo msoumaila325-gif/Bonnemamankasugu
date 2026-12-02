@@ -890,9 +890,65 @@ html.has-cur input,html.has-cur textarea,html.has-cur select{cursor:auto}
   body.on-hero.scrolled .hdr{background:rgba(251,247,243,.97)}
   body.on-hero.scrolled.in-dark .hdr{background:rgba(20,17,16,.9)}
   .hcard,.qadd,.fav,.tag,.seal b{backdrop-filter:none;-webkit-backdrop-filter:none}
-  /* sections épinglées plus courtes : moins de distance à parcourir avec le doigt */
-  .hx{height:230vh}
-  .mf{height:170vh}
   .ox-vis .disc{box-shadow:none}
   .medal .in{box-shadow:inset 0 0 0 1px var(--li)}
 }
+
+/* =====================================================================
+   MOBILE : PAS DE SCROLL SCRUB
+   Même requête que MOBILE_QUERY (lib/scrollfx.ts). Sur téléphone, aucune section
+   n'est épinglée ni pilotée par le défilement : la page défile nativement,
+   les contenus apparaissent en douceur (.rv) et les rituels se parcourent au doigt.
+   ===================================================================== */
+@media(max-width:860px),(pointer:coarse){
+  .hx,.mf,.hz,.ox{height:auto!important}
+  [data-scrub] .stk{position:relative;top:auto;height:auto;overflow:visible;contain:none}
+  .par{transform:none!important;will-change:auto}
+
+  /* accueil : une image plein écran, le titre en haut, le texte et les boutons en bas */
+  .hx .stk{min-height:calc(100vh - var(--annh,37px));min-height:calc(100svh - var(--annh,37px));display:flex;flex-direction:column;justify-content:space-between;gap:24px;overflow:hidden;padding:calc(var(--hh) + 6px) 0 calc(env(safe-area-inset-bottom) + 24px)}
+  .hx-arch{inset:0;width:100%;height:100%;clip-path:none;transform:none;will-change:auto}
+  .hx-arch img{transform:scale(1.04);will-change:auto;animation:hxzoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hx-arch .shade{opacity:1;background:linear-gradient(0deg,rgba(20,17,16,.94) 14%,rgba(20,17,16,.35) 55%,rgba(20,17,16,.55))}
+  .hx .smoke,.hx-badge,.hx-cue,.hx-card{display:none}
+  .hx-t{position:relative;inset:auto;gap:0;font-size:clamp(46px,13.5vw,90px);line-height:.92}
+  .hx-c .h1{font-size:clamp(30px,8.4vw,48px)}.hx-c .lead{margin:12px 0 20px}
+  .hx-c .cta .btn{min-height:50px;padding-block:0}
+  .hx-c{position:relative;left:auto;right:auto;top:auto;bottom:auto;translate:none;width:auto;padding-inline:18px;opacity:1;pointer-events:auto;animation:hxin .9s .9s cubic-bezier(.2,.7,.2,1) both}
+  html.intro .hx-c,html.intro .hx-arch img{animation-play-state:paused}
+
+  /* bandeau : défilement continu en CSS (le navigateur le gère seul) */
+  .mq-row>div{animation:mqx 28s linear infinite}
+  .mq-row[data-dir="-1"]>div{animation-name:mqx4;animation-direction:reverse;animation-duration:36s}
+
+  /* héritage : texte entièrement lisible */
+  .mf .stk{padding:clamp(70px,16vw,110px) 0}
+  .mf-tx .wd{--v:1}
+
+  /* rituels : carrousel horizontal au doigt */
+  .hz .stk{display:block;padding:clamp(64px,14vw,100px) 0}
+  .hz-track{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none;align-items:flex-start;transform:none!important;will-change:auto;padding-block:4px 10px}
+  .hz-track::-webkit-scrollbar{display:none}
+  .hz-intro,.hz-p,.hz-end{scroll-snap-align:start}
+  .hz-end{align-self:center;flex-basis:70vw}
+  .hz-intro{flex-basis:82vw}
+  .hz-hint .ic{animation:nudge 1.6s ease-in-out infinite}
+  .hz-bar{display:none}
+
+  /* collection oud : tout est visible */
+  .ox .stk{padding:clamp(70px,14vw,110px) 0}
+  .ox-vis .arch{clip-path:none}
+  .ox-tx,.ox-vis .disc{opacity:1}
+  .opyr .line i{transform:none}
+  .opyr>div{opacity:1;transform:none}
+  .opyr>div::before{background:var(--gd2)}
+}
+@keyframes hxzoom{from{transform:scale(1.18)}to{transform:scale(1.04)}}
+@keyframes hxin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mqx{to{transform:translateX(-33.333%)}}
+@keyframes mqx4{to{transform:translateX(-25%)}}
+@media(max-width:860px) and (prefers-reduced-motion:reduce),(pointer:coarse) and (prefers-reduced-motion:reduce){
+  .mq-row>div,.hx-c,.hx-arch img{animation:none}
+}
+.hz-hint .mob{display:none}
+@media(max-width:860px),(pointer:coarse){.hz-hint .dsk{display:none}.hz-hint .mob{display:inline}}

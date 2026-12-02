@@ -132,7 +132,7 @@ export default function Home() {
               <span className="eyebrow">L&apos;expérience Bonnemamankasugu</span>
               <h2 className="h1">Quatre rituels, <em>une maison qui embaume.</em></h2>
               <p className="lead">Du charbon ardent au flacon précieux, chaque geste a son parfum.</p>
-              <span className="hz-hint">Faites défiler <Icon name="arrow" /></span>
+              <span className="hz-hint"><span className="dsk">Faites défiler</span><span className="mob">Faites glisser</span> <Icon name="arrow" /></span>
             </div>
             {RITUALS.map(([t, s, d, img, cat], i) => (
               <article key={t} className="hz-p">
