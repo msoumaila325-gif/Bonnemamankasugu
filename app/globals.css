@@ -9,7 +9,7 @@
   --gd:#B98A6E;--gd2:#D9B48F;--br:#8E5F49;--gr:#1F3A30;--bx:#6d2532;
   --ink:#1b1714;--mu:#6f655c;--li:#e6ddd0;--li2:#d9cdbb;
   --r:10px;--sh:0 18px 40px -24px rgba(40,25,10,.28);
-  --serif:"Cormorant Garamond",Georgia,serif;--sans:Manrope,system-ui,sans-serif;
+  --serif:var(--font-serif),"Cormorant Garamond",Georgia,serif;--sans:var(--font-sans),Manrope,system-ui,sans-serif;
   --hh:76px;color-scheme:light
 }
 *{box-sizing:border-box;min-width:0}
@@ -869,3 +869,8 @@ html.has-cur input,html.has-cur textarea,html.has-cur select{cursor:auto}
 /* correctifs de mise en page (boutique et galerie produit) */
 @media(min-width:961px){.shop>.fveil{display:none}}
 .thumbs[style*="none"]+.main-im{grid-column:1/-1}
+
+/* transition de page (Next.js) */
+.page-in{animation:pagein .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page-in{animation:none}}

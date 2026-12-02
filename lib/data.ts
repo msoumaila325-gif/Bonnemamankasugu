@@ -1,51 +1,18 @@
 /* =========================================================
-   Bonnemamankasugu — données de démonstration
-
-   >>> À REMPLIR : votre numéro WhatsApp, format international,
-       sans + ni espaces (ex : "22370000000"). Laissé vide, WhatsApp
-       s'ouvre et vous demande à qui envoyer le message.
-   Produits, prix, marques et avis FICTIFS, pour la maquette.
+   Bonnemamankasugu — données de la boutique
+   Produits, prix, marques et avis de DÉMONSTRATION, à remplacer.
    ========================================================= */
+import type { CategoryPage, Product, Review, ShipMode } from "./types";
 
-/* Dessin de flacon (pour les produits sans photo) */
-function bottleSVG(o) {
-  const id = "b" + Math.random().toString(36).slice(2, 7);
-  const shapes = {
-    tall:   { x: 215, y: 190, w: 170, h: 280, r: 22, nx: 268, nw: 64 },
-    square: { x: 190, y: 230, w: 220, h: 230, r: 30, nx: 262, nw: 76 },
-    round:  { x: 200, y: 215, w: 200, h: 255, r: 100, nx: 268, nw: 64 }
-  };
-  const s = shapes[o.shape || "tall"];
-  const lt = s.y + s.h * 0.28;
-  return `<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.label || "Flacon de parfum"}">
-  <defs>
-    <linearGradient id="${id}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.bg}"/><stop offset="1" stop-color="${o.bg2 || o.bg}"/></linearGradient>
-    <linearGradient id="${id}lq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${o.liq}" stop-opacity=".95"/><stop offset=".5" stop-color="${o.liq}" stop-opacity=".7"/><stop offset="1" stop-color="${o.liq}" stop-opacity=".98"/></linearGradient>
-    <linearGradient id="${id}cp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${o.cap}"/><stop offset=".45" stop-color="${o.cap2 || "#f1d9a6"}"/><stop offset="1" stop-color="${o.cap}"/></linearGradient>
-    <radialGradient id="${id}gl" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="600" height="600" fill="url(#${id}bg)"/>
-  <circle cx="300" cy="300" r="210" fill="url(#${id}gl)"/>
-  <ellipse cx="300" cy="${s.y + s.h + 18}" rx="${s.w * 0.72}" ry="16" fill="#000" opacity=".14"/>
-  <rect x="${s.nx}" y="${s.y - 34}" width="${s.nw}" height="40" rx="6" fill="#d9d2c6" opacity=".9"/>
-  <rect x="${s.nx - 10}" y="${s.y - 118}" width="${s.nw + 20}" height="88" rx="10" fill="url(#${id}cp)"/>
-  <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${s.r}" fill="#ffffff" opacity=".38" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
-  <rect x="${s.x + 10}" y="${lt}" width="${s.w - 20}" height="${s.y + s.h - lt - 10}" rx="${Math.max(12, s.r - 10)}" fill="url(#${id}lq)"/>
-  <rect x="${s.x + 18}" y="${s.y + 16}" width="12" height="${s.h - 40}" rx="6" fill="#fff" opacity=".45"/>
-  <rect x="${s.x + s.w * 0.18}" y="${s.y + s.h * 0.44}" width="${s.w * 0.64}" height="${s.h * 0.3}" rx="4" fill="#fbf7f1" opacity=".94"/>
-  <text x="300" y="${s.y + s.h * 0.56}" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="${o.shape === "square" ? 28 : 24}" fill="#1b1613">${o.name || ""}</text>
-  <text x="300" y="${s.y + s.h * 0.66}" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#7a6a5c">${(o.brand || "").toUpperCase()}</text>
-</svg>`;
-}
+/** Numéro WhatsApp au format international, sans + ni espaces */
+export const WHATSAPP = "22370000000";
 
-const WHATSAPP = "22370000000";
+export const BRANDS = ["Maison Sahel", "Djoliba Parfums", "Atelier Kôrè", "Nour & Ambre", "Bonnemamankasugu"];
 
-const BRANDS = ["Maison Sahel", "Djoliba Parfums", "Atelier Kôrè", "Nour & Ambre", "Bonnemamankasugu"];
-
-const FAMILIES = ["Boisé", "Oriental", "Floral", "Fruité", "Ambré", "Musqué", "Épicé", "Frais"];
+export const FAMILIES = ["Boisé", "Oriental", "Floral", "Fruité", "Ambré", "Musqué", "Épicé", "Frais"];
 
 /* Catégories de filtre (page boutique) */
-const FILTER_CATS = [
+export const FILTER_CATS: { id: string; n: string }[] = [
   { id: "thiouraye", n: "Thiouraye" }, { id: "wusulan", n: "Wusulan" },
   { id: "homme", n: "Homme" }, { id: "femme", n: "Femme" }, { id: "unisexe", n: "Unisexe" },
   { id: "oud", n: "Oud" }, { id: "musc", n: "Musc" }, { id: "encens", n: "Encens" }, { id: "bakhoor", n: "Bakhoor" },
@@ -53,7 +20,7 @@ const FILTER_CATS = [
 ];
 
 /* Images : "photo:xxx" = vraie photo du dossier img/, sinon objet = dessin de flacon */
-const PRODUCTS = [
+export const PRODUCTS: Product[] = [
   { id: "oud-royal", n: "Oud Royal", b: "Maison Sahel", cat: "oud", type: "Eau de parfum", p: 45000, old: 52000,
     imgs: ["photo:66f602", "photo:3eec0b", "photo:ce73a8"], vol: "50 ml", sizes: true, fam: ["Boisé", "Oriental"],
     top: ["Safran", "Bergamote"], heart: ["Bois d'oud", "Rose de Taïf"], base: ["Ambre", "Santal", "Musc"],
@@ -198,7 +165,7 @@ const PRODUCTS = [
 ];
 
 /* Pages catégorie */
-const CATEGORY_PAGES = {
+export const CATEGORY_PAGES: Record<string, CategoryPage> = {
   "parfums-homme":   { t: "Parfums Homme", s: "Boisés, épicés, ambrés : des sillages affirmés.", img: "photo:2be21a", f: p => p.cat === "homme" },
   "parfums-femme":   { t: "Parfums Femme", s: "Floraux, poudrés, envoûtants : des signatures élégantes.", img: "svg:rose-de-segou", f: p => p.cat === "femme" },
   "parfums-unisexes":{ t: "Parfums Unisexes", s: "Des fragrances libres, à partager.", img: "photo:54b8f0", f: p => p.cat === "unisexe" || p.cat === "oud" },
@@ -215,17 +182,32 @@ const CATEGORY_PAGES = {
 };
 
 /* Avis de démonstration (fictifs, à remplacer par de vrais avis) */
-const DEMO_REVIEWS = [
+export const DEMO_REVIEWS: Review[] = [
   { n: "Aïssata K.", city: "Bamako, ACI 2000", r: 5, t: "Tenue incroyable, on me demande toujours ce que je porte. Livraison rapide et emballage très soigné." },
   { n: "Moussa D.", city: "Bamako, Badalabougou", r: 5, t: "Exactement l'odeur que je cherchais. Le conseil sur WhatsApp m'a beaucoup aidé à choisir." },
   { n: "Fatoumata S.", city: "Kati", r: 4, t: "Très beau produit, sillage élégant. J'aurais aimé un plus grand format, je recommande quand même." }
 ];
 
-const POPULAR_SEARCHES = ["Thiouraye", "Oud", "Musc", "Wusulan", "Parfum homme", "Coffret cadeau"];
+export const POPULAR_SEARCHES = ["Thiouraye", "Oud", "Musc", "Wusulan", "Parfum homme", "Coffret cadeau"];
 
-const DELIVERY = {
+export const DELIVERY: Record<ShipMode, { n: string; d: string; p: number }> = {
   standard: { n: "Livraison standard", d: "24 à 48 h à Bamako", p: 2000 },
   express:  { n: "Livraison express", d: "Le jour même avant 18 h", p: 3500 },
   retrait:  { n: "Retrait en boutique", d: "Disponible sous 2 h", p: 0 }
 };
-const FREE_SHIPPING_FROM = 75000;
+export const FREE_SHIPPING_FROM = 75000;
+
+/* pages catégories complémentaires */
+Object.assign(CATEGORY_PAGES, {
+  parfums: { t: "Parfums", s: "Homme, femme, unisexe : trouvez la fragrance qui vous ressemble.", img: "photo:54b8f0", f: (p: Product) => ["homme", "femme", "unisexe", "oud"].includes(p.cat) },
+  "encens-oud": { t: "Encens & Oud", s: "Oud, bakhoor, thiouraye et résines : le parfum de la maison.", img: "photo:ce73a8", f: (p: Product) => ["oud", "bakhoor", "encens", "musc", "thiouraye", "wusulan"].includes(p.cat) },
+  promotions: { t: "Promotions", s: "Nos fragrances à prix doux, pour un temps limité.", img: "photo:ee1821", f: (p: Product) => !!p.old }
+} satisfies Record<string, CategoryPage>);
+
+export const CAT_LINKS: [string, string][] = [
+  ["thiouraye", "Thiouraye"], ["wusulan", "Wusulan"], ["parfums-homme", "Homme"], ["parfums-femme", "Femme"], ["parfums-unisexes", "Unisexe"],
+  ["oud", "Oud"], ["musc", "Musc"], ["encens", "Encens"], ["bakhoor", "Bakhoor"], ["huiles", "Huiles & brumes"],
+  ["coffrets", "Coffrets"], ["nouveautes", "Nouveautés"], ["promotions", "Promotions"]
+];
+
+export const byId = (id: string): Product | undefined => PRODUCTS.find(p => p.id === id);
